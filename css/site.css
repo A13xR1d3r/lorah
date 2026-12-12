@@ -34,7 +34,7 @@ nav.main a[aria-current]{background:var(--deep)}
 .banner p{margin:0;max-width:44em}
 .banner small{display:block;margin-top:8px;font-weight:600;color:var(--red)}
 .banner .btn{background:var(--red);color:#fff;border-color:var(--red)}
-section.band{padding:56px 0}
+section.band{padding:44px 0}
 section.cream{background:var(--cream);color:var(--ink)}
 section.deep{background:var(--deep)}
 .hero{padding:48px 0}
@@ -120,3 +120,5 @@ section.band:not(.deep) .steps li:before{background:var(--red);color:#fff}
 .two .photo{aspect-ratio:4/3;max-height:440px}
 @media(min-width:760px){.two{grid-template-columns:1fr 1.1fr;gap:48px}}
 @media(min-width:760px){.two:not(:has(img)){align-items:start}}
+/* Same-colour neighbours (or a hidden section between them) read as one section */
+section.cream+section.cream,section.cream+section[hidden]+section.cream{padding-top:0}
