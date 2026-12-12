@@ -8,7 +8,7 @@ h2{font-size:clamp(1.5rem,4vw,2.2rem)}
 h3{font-size:1.25rem}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:none;margin:0;padding:0 .5in}
+.wrap{max-width:calc(1240px + 1in);margin:0 auto;padding:0 .5in}
 @media(max-width:600px){.wrap{padding:0 16px}}
 .top{position:sticky;top:0;z-index:50;background:var(--head);border-bottom:1px solid var(--line)}
 .top .bar{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px}
@@ -117,3 +117,5 @@ section.band:not(.deep) .menu li,section.band:not(.deep) details,section.band:no
 section.band:not(.deep) .menu .dots{border-color:rgba(58,21,17,.3)}
 section.band:not(.deep) input,section.band:not(.deep) textarea{border:1px solid #cdbda2}
 section.band:not(.deep) .steps li:before{background:var(--red);color:#fff}
+.two .photo{aspect-ratio:4/3;max-height:440px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1.1fr;gap:48px}}
