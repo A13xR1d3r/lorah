@@ -41,7 +41,7 @@ section.deep{background:var(--deep)}
 .hero .wrap{display:grid;gap:28px}
 .hero img{border-radius:8px;width:100%;aspect-ratio:16/9;object-fit:cover}
 .lede{font-size:1.15rem;max-width:42em}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .card{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .cream .card{background:#fff;border-color:#e4d8c4;color:var(--ink)}
 .card img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
@@ -119,3 +119,4 @@ section.band:not(.deep) input,section.band:not(.deep) textarea{border:1px solid 
 section.band:not(.deep) .steps li:before{background:var(--red);color:#fff}
 .two .photo{aspect-ratio:4/3;max-height:440px}
 @media(min-width:760px){.two{grid-template-columns:1fr 1.1fr;gap:48px}}
+@media(min-width:760px){.two:not(:has(img)){align-items:start}}
