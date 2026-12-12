@@ -7,7 +7,10 @@
    "payText": "Cash, check or Venmo",
    "established": "2014",
    "footerNote": "Deo gratias",
-   "accessorySections": []
+   "accessorySections": [],
+   "pickupDays": {},
+   "pickupHours": {},
+   "storeBannerVisible": true
   }
  ],
  "HomeBanner": [
@@ -52,7 +55,16 @@
    "text": "img/photos/sunset.jpg"
   }
  ],
- "StoreItems": [],
+ "StoreItems": [
+  {
+   "name": "Demo Product",
+   "category": "Pork",
+   "description": "",
+   "price": 100000,
+   "unit": "lb",
+   "sortOrder": 1
+  }
+ ],
  "Hatchery": [],
  "Accessories": [],
  "Batches": [],
