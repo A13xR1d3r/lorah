@@ -122,3 +122,10 @@ section.band:not(.deep) .steps li:before{background:var(--red);color:#fff}
 @media(min-width:760px){.two:not(:has(img)){align-items:start}}
 /* Same-colour neighbours (or a hidden section between them) read as one section */
 section.cream+section.cream,section.cream+section[hidden]+section.cream{padding-top:0}
+/* Home: the first block fills the screen, photo full-bleed behind the text */
+.hero{position:relative;padding:0;min-height:calc(100svh - 65px);display:flex;align-items:center;overflow:hidden}
+.hero .wrap{position:static;display:block;width:100%}
+.hero .wrap>div{position:relative;z-index:2;max-width:640px;padding:48px 0;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover;z-index:0}
+.hero:has(img:not([hidden]))::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(40,12,9,.78) 0%,rgba(40,12,9,.45) 45%,rgba(40,12,9,.05) 80%)}
+@media(max-width:700px){.hero:has(img:not([hidden]))::after{background:rgba(40,12,9,.55)}}

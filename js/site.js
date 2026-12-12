@@ -192,8 +192,14 @@ function groupBy(items, key){
   const out = {}; items.forEach(i => { (out[i[key] || 'Other'] = out[i[key] || 'Other'] || []).push(i); }); return out;
 }
 
+function fitHero(){
+  const h = document.querySelector('.hero'); if(!h) return;
+  h.style.minHeight = Math.max(420, innerHeight - (h.getBoundingClientRect().top + scrollY)) + 'px';
+}
+addEventListener('resize', fitHero);
 async function page(){
   await common();
+  fitHero();
   const kind = document.body.dataset.page;
   if(kind === 'home'){
     const items = (await rows('StoreItems')).filter(i => !i.outOfStock).slice(0, 4);
