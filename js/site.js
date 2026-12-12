@@ -170,7 +170,8 @@ async function page(){
   }
   if(kind === 'store'){
     const [items, batches] = await Promise.all([rows('StoreItems'), rows('Batches')]);
-    $('#batches').innerHTML = batches.filter(b => b.section === 'store').map(b =>
+    const showSB = !(window.SITE && window.SITE.storeBannerVisible === false);
+    $('#batches').innerHTML = !showSB ? '' : batches.filter(b => b.section === 'store').map(b =>
       '<li><b>' + esc(b.title) + '</b> · ' + esc(b.dateText || '') + (b.note ? ' <span class="muted">' + esc(b.note) + '</span>' : '') + '</li>').join('');
     const groups = groupBy(items, 'category'); const names = Object.keys(groups);
     const tabs = $('#tabs'), list = $('#menu');
