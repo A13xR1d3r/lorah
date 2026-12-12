@@ -166,7 +166,7 @@ async function page(){
     wireAdd(box, items);
     const batches = await rows('Batches');
     const hog = batches.find(b => /hog/i.test(b.title));
-    if(hog && hog.dateText) $('#hogdate').textContent = 'Next shares ready: ' + hog.dateText;
+    if(hog && hog.dateText && $('#hogdate')) $('#hogdate').textContent = 'Next shares ready: ' + hog.dateText;
   }
   if(kind === 'store'){
     const [items, batches] = await Promise.all([rows('StoreItems'), rows('Batches')]);
