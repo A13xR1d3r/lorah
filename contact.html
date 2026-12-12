@@ -31,8 +31,8 @@
 <p>Phone: <a data-tel href="tel:6033701895">(603) 370-1895</a></p>
 <p>Email: <a data-mail href="mailto:hello@lorahfamilytradingpost.com">hello@lorahfamilytradingpost.com</a></p>
 <p><b>Pickup:</b> <span data-s="pickupText">Saturday 8:00 am to 12:00 pm. Other days by appointment. Closed Sundays and holy days.</span></p>
-<form class="f" id="cf"><label>Name<input name="nm" required></label><label>Phone<input name="ph"></label><label>Message<textarea name="msg" rows="5" required></textarea></label>
-<button class="btn" type="submit">Prepare message</button><p class="note">This opens your email app with the message filled in.</p></form></div>
+<form class="f" id="cf"><label>Name<input name="nm" required></label><label>Phone<input name="ph" type="tel"></label><label>Email<input name="em" type="email"></label><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none"><label>Message<textarea name="msg" rows="5" required></textarea></label>
+<button class="btn" type="submit">Send message</button><p class="note" id="cfMsg" role="status"></p></form></div>
 <img class="photo" data-photo="contact" alt="Sunset over the farm" hidden></div></section>
 <section class="band cream"><div class="wrap"><h2>Questions</h2>
 <details><summary>How do I pay?</summary><p>Cash, check or Venmo at pickup.</p></details>

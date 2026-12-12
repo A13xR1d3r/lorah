@@ -56,7 +56,39 @@ function slipText(){
   return 'Order for The Lorah Family Trading Post\n' + order.map(o => o.qty + ' x ' + o.name).join('\n') + '\nPickup: Saturday morning.';
 }
 $('#slipCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(slipText()); $('#slipCopy').textContent = 'Copied'; };
-$('#slipSend').onclick = () => { location.href = 'mailto:' + (window.SITE_EMAIL || '') + '?subject=' + encodeURIComponent('Order') + '&body=' + encodeURIComponent(slipText()); };
+// ---------- sending (Web3Forms: emails the farm; the key is public by design) ----------
+async function sendForm(subject, fields){
+  const key = window.FORM_KEY;
+  if(!key) throw new Error('Online sending is not set up yet. Please call us.');
+  const body = Object.assign({access_key: key, subject: subject, from_name: 'The Lorah Family Trading Post website'}, fields);
+  const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok || !j.success) throw new Error('That did not go through. Please try again or call us.');
+}
+const of = document.createElement('form');
+of.id = 'orderForm'; of.hidden = true; of.className = 'f';
+of.innerHTML = '<h3>Send your order</h3>' +
+  '<label>Name<input name="name" required autocomplete="name"></label>' +
+  '<label>Phone<input name="phone" required type="tel" autocomplete="tel"></label>' +
+  '<label>Email (optional)<input name="email" type="email" autocomplete="email"></label>' +
+  '<label>Notes (optional)<textarea name="notes" rows="3"></textarea></label>' +
+  '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">' +
+  '<p><button type="submit">Send order</button> <button type="button" id="ofCancel">Back</button></p><p class="note" id="ofMsg" role="status"></p>';
+slip.appendChild(of);
+$('#slipSend').onclick = () => { if(!order.length) return; of.hidden = false; of.name.focus(); };
+$('#ofCancel').onclick = () => { of.hidden = true; };
+of.onsubmit = async e => {
+  e.preventDefault();
+  if(of.botcheck.checked) return;
+  const btn = of.querySelector('button[type=submit]'), msg = $('#ofMsg');
+  btn.disabled = true; msg.textContent = 'Sending…';
+  try{
+    await sendForm('New order from ' + of.name.value, {name: of.name.value, phone: of.phone.value, email: of.email.value, order: slipText(), notes: of.notes.value});
+    order = []; save(); of.reset(); of.hidden = true;
+    $('#slipRows').innerHTML = '<p><b>Order sent. Thank you!</b> We will call or text to confirm before Saturday pickup.</p>';
+  }catch(err){ msg.textContent = err.message; }
+  btn.disabled = false;
+};
 $('#slipClear').onclick = () => { order = []; save(); };
 $('#slipClose').onclick = () => slipOpen(false);
 paintSlip();
@@ -69,6 +101,7 @@ async function common(){
   const s = settings[0];
   if(s){
     window.SITE_EMAIL = s.email;
+    window.FORM_KEY = s.formKey || '';
     $$('[data-s]').forEach(el => { const v = s[el.dataset.s]; if(v) el.textContent = v; });
     $$('a[data-tel]').forEach(a => { if(s.phone){ a.href = 'tel:' + s.phone.replace(/[^0-9+]/g,''); a.textContent = s.phone; } });
     $$('a[data-mail]').forEach(a => { if(s.email){ a.href = 'mailto:' + s.email; a.textContent = s.email; } });
@@ -175,11 +208,17 @@ async function page(){
     show('All');
   }
   if(kind === 'contact'){
-    $('#cf').onsubmit = e => {
+    const cf = $('#cf');
+    cf.onsubmit = async e => {
       e.preventDefault();
-      const f = e.target;
-      const body = 'Name: ' + f.nm.value + '\nPhone: ' + f.ph.value + '\n\n' + f.msg.value;
-      location.href = 'mailto:' + (window.SITE_EMAIL || '') + '?subject=' + encodeURIComponent('Message from ' + f.nm.value) + '&body=' + encodeURIComponent(body);
+      if(cf.botcheck && cf.botcheck.checked) return;
+      const btn = cf.querySelector('button[type=submit]'), msg = $('#cfMsg');
+      btn.disabled = true; msg.textContent = 'Sending…';
+      try{
+        await sendForm('Message from ' + cf.nm.value, {name: cf.nm.value, phone: cf.ph.value, email: cf.em.value, message: cf.msg.value});
+        cf.reset(); msg.textContent = 'Message sent. Thank you!';
+      }catch(err){ msg.textContent = err.message; }
+      btn.disabled = false;
     };
   }
 }
