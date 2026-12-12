@@ -104,3 +104,16 @@ footer img{width:44px;margin-bottom:8px}
 #slip button.q{background:#fff;color:var(--ink);border:1px solid #bbb;padding:2px 9px}
 .muted{opacity:.8}
 .note{font-size:.92rem;opacity:.85}
+/* Light sections break up the red: every band except the deep faith band is white or cream */
+section.band:not(.deep){background:#fff;color:var(--ink)}
+section.band.cream{background:var(--cream)}
+section.band:not(.deep) h1,section.band:not(.deep) h2,section.band:not(.deep) h3{color:var(--red)}
+section.band:not(.deep) .card{background:#fff;border-color:#e4d8c4;color:var(--ink);box-shadow:0 1px 3px rgba(58,21,17,.08)}
+section.band.cream .card{background:#fff}
+section.band:not(.deep) .card button,section.band:not(.deep) .add,section.band:not(.deep) .btn{background:var(--red);color:#fff;border-color:var(--red)}
+section.band:not(.deep) .ghost{color:var(--red);border-color:var(--red);background:transparent}
+section.band:not(.deep) .tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+section.band:not(.deep) .menu li,section.band:not(.deep) details,section.band:not(.deep) th,section.band:not(.deep) td{border-color:#e4d8c4}
+section.band:not(.deep) .menu .dots{border-color:rgba(58,21,17,.3)}
+section.band:not(.deep) input,section.band:not(.deep) textarea{border:1px solid #cdbda2}
+section.band:not(.deep) .steps li:before{background:var(--red);color:#fff}
