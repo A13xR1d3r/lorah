@@ -47,7 +47,7 @@ function paintSlip(){
     '<div class="row"><span>' + esc(o.name) + ' <small>' + money(o.price) + per(o.unit) + '</small></span>' +
     '<button class="q" data-i="' + i + '" data-d="-1">-</button><b>' + o.qty + '</b><button class="q" data-i="' + i + '" data-d="1">+</button></div>').join('')
     : '<p class="muted">Nothing here yet. Add items from the store, hatchery or accessories.</p>';
-  $('#slipTotal').textContent = order.length ? 'Estimated total ' + money(total) + ' (pounds are estimates; final weight at pickup)' : '';
+  $('#slipTotal').innerHTML = order.length ? '<b style="font-size:1.1em">Estimated total ' + money(total) + '</b> (pounds are estimates; final weight at pickup)' : '';
 }
 slip.addEventListener('click', e => {
   const b = e.target.closest('button[data-i]'); if(!b) return;
@@ -56,7 +56,8 @@ slip.addEventListener('click', e => {
   save();
 });
 function slipText(){
-  return 'Order for The Lorah Family Trading Post\n' + order.map(o => o.qty + ' x ' + o.name).join('\n') + '\nPickup: Saturday morning.';
+  const pk = of && of.pday && of.pday.value ? '\nPreferred pickup: ' + of.pday.value + (of.ptime.value ? ', ' + of.ptime.value : '') : '';
+  return 'Order for The Lorah Family Trading Post\n' + order.map(o => o.qty + ' x ' + o.name).join('\n') + pk;
 }
 $('#slipCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(slipText()); $('#slipCopy').textContent = 'Copied'; };
 // ---------- sending (Web3Forms: emails the farm; the key is public by design) ----------
@@ -74,11 +75,47 @@ of.innerHTML = '<h3>Send your order</h3>' +
   '<label>Name<input name="name" required autocomplete="name"></label>' +
   '<label>Phone<input name="phone" required type="tel" autocomplete="tel"></label>' +
   '<label>Email (optional)<input name="email" type="email" autocomplete="email"></label>' +
+  '<label>Preferred pickup day<select name="pday" required></select></label>' +
+  '<label>Preferred pickup time<select name="ptime" required></select></label>' +
   '<label>Notes (optional)<textarea name="notes" rows="3"></textarea></label>' +
   '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">' +
   '<p><button type="submit">Send order</button> <button type="button" id="ofCancel">Back</button></p><p class="note" id="ofMsg" role="status"></p>';
 slip.appendChild(of);
-$('#slipSend').onclick = () => { if(!order.length) return; of.hidden = false; of.name.focus(); };
+// ---------- pickup day and time choices ----------
+const WEEK = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})\s*(am|pm)$/i.exec(String(t || '').trim()); if(!m) return null; return (+m[1] % 12 + (m[3].toLowerCase() === 'pm' ? 12 : 0)) * 60 + +m[2]; };
+const fmtMin = n => ((Math.floor(n / 60) + 11) % 12 + 1) + ':' + String(n % 60).padStart(2, '0') + (n < 720 ? ' am' : ' pm');
+function hoursFor(day){
+  const h = (window.SITE && window.SITE.pickupHours) || {};
+  if(!Object.keys(h).length) return 'any';
+  const r = h[day]; if(!r || !r.open || r.open === 'Closed') return null;
+  const a = toMin(r.open), b = toMin(r.close); return a == null || b == null || b <= a ? null : [a, b];
+}
+function fillDays(){
+  const opts = [], d = new Date();
+  for(let i = 0; i < 21 && opts.length < 14; i++){
+    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i), name = WEEK[day.getDay()], hr = hoursFor(name);
+    if(!hr || (hr === 'any' && name === 'Sunday')) continue;
+    if(i === 0 && Array.isArray(hr) && d.getHours() * 60 + d.getMinutes() > hr[1] - 30) continue;
+    if(i === 0 && hr === 'any' && d.getHours() >= 17) continue;
+    const label = (i === 0 ? 'Today, ' : i === 1 ? 'Tomorrow, ' : '') + day.toLocaleDateString('en-US', {weekday: 'long', month: 'short', day: 'numeric'});
+    opts.push('<option value="' + esc(label) + '" data-day="' + name + '" data-today="' + (i === 0) + '">' + esc(label) + '</option>');
+  }
+  of.pday.innerHTML = '<option value="">Choose a day</option>' + opts.join('');
+  fillTimes();
+}
+function fillTimes(){
+  const o = of.pday.selectedOptions[0], day = o && o.dataset.day;
+  if(!day){ of.ptime.innerHTML = '<option value="">Choose a day first</option>'; return; }
+  const hr = hoursFor(day); let t = [];
+  if(Array.isArray(hr)){
+    const now = new Date(), start = o.dataset.today === 'true' ? Math.max(hr[0], Math.ceil((now.getHours() * 60 + now.getMinutes() + 30) / 30) * 30) : hr[0];
+    for(let m = start; m <= hr[1] - 30; m += 30) t.push(fmtMin(m));
+  } else t = ['Morning', 'Midday', 'Afternoon', 'Evening'];
+  of.ptime.innerHTML = '<option value="">Choose a time</option>' + t.map(x => '<option>' + x + '</option>').join('');
+}
+of.pday.onchange = fillTimes;
+$('#slipSend').onclick = () => { if(!order.length) return; fillDays(); of.hidden = false; of.name.focus(); };
 $('#ofCancel').onclick = () => { of.hidden = true; };
 of.onsubmit = async e => {
   e.preventDefault();
@@ -86,9 +123,9 @@ of.onsubmit = async e => {
   const btn = of.querySelector('button[type=submit]'), msg = $('#ofMsg');
   btn.disabled = true; msg.textContent = 'Sending…';
   try{
-    await sendForm('New order from ' + of.name.value, {name: of.name.value, phone: of.phone.value, email: of.email.value, order: slipText(), notes: of.notes.value});
+    await sendForm('New order from ' + of.name.value, {name: of.name.value, phone: of.phone.value, email: of.email.value, pickup: of.pday.value + ', ' + of.ptime.value, order: slipText(), notes: of.notes.value});
     order = []; save(); of.reset(); of.hidden = true;
-    $('#slipRows').innerHTML = '<p><b>Order sent. Thank you!</b> We will call or text to confirm before Saturday pickup.</p>';
+    $('#slipRows').innerHTML = '<p><b>Order sent. Thank you!</b> We will call or text to confirm your pickup time.</p>';
   }catch(err){ msg.textContent = err.message; }
   btn.disabled = false;
 };
