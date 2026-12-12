@@ -8,7 +8,8 @@ h2{font-size:clamp(1.5rem,4vw,2.2rem)}
 h3{font-size:1.25rem}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:none;margin:0;padding:0 .5in}
+@media(max-width:600px){.wrap{padding:0 16px}}
 .top{position:sticky;top:0;z-index:50;background:var(--head);border-bottom:1px solid var(--line)}
 .top .bar{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
@@ -26,8 +27,13 @@ nav.main{display:none;background:var(--head);border-top:1px solid var(--line)}
 .top.open nav.main{display:block}
 nav.main a{display:block;padding:14px 22px;text-decoration:none;border-bottom:1px solid var(--line);font-weight:600}
 nav.main a[aria-current]{background:var(--deep)}
-.banner{background:var(--cream);color:var(--ink);text-align:center;padding:10px 16px;font-weight:600}
-.banner a{color:var(--red)}
+.banner{background:var(--cream);color:var(--ink);padding:26px 0;border-bottom:4px solid var(--deep)}
+.banner.bottom{border-bottom:0;border-top:4px solid var(--deep)}
+.banner .ann{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner h2{margin:0 0 4px}
+.banner p{margin:0;max-width:44em}
+.banner small{display:block;margin-top:8px;font-weight:600;color:var(--red)}
+.banner .btn{background:var(--red);color:#fff;border-color:var(--red)}
 section.band{padding:56px 0}
 section.cream{background:var(--cream);color:var(--ink)}
 section.deep{background:var(--deep)}
@@ -70,6 +76,7 @@ h2.cat{margin-top:30px}
 .faith{text-align:center}
 .faith img{margin:0 auto 14px;width:64px}
 .faith blockquote{font:italic 1.5rem/1.35 'Zilla Slab',serif;margin:0 auto 6px;max-width:30em}
+.faith blockquote,.faith .muted{color:#fff;opacity:1}
 table{border-collapse:collapse;width:100%}
 th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .cream th,.cream td{border-color:#d9ccb6}

@@ -2,11 +2,12 @@
  "SiteSettings": [
   {
    "phone": "(603) 370-1895",
-   "email": "hello@lorahfamilytradingpost.com",
+   "email": "",
    "pickupText": "Saturday 8:00 am to 12:00 pm. Other days by appointment. Closed Sundays and holy days.",
    "payText": "Cash, check or Venmo",
    "established": "2014",
-   "footerNote": "Deo gratias"
+   "footerNote": "Deo gratias",
+   "accessorySections": []
   }
  ],
  "HomeBanner": [
@@ -17,7 +18,8 @@
    "buttonLink": "shop.html",
    "dateLabel": "Next shares ready",
    "dateText": "TBD",
-   "visible": true
+   "visible": true,
+   "position": "Top of screen"
   }
  ],
  "PageText": [
@@ -50,416 +52,110 @@
    "text": "img/photos/sunset.jpg"
   }
  ],
- "StoreItems": [
-  {
-   "sortOrder": 1,
-   "name": "Bacon",
-   "category": "Pork",
-   "description": "Smoked, sliced",
-   "unit": "lb",
-   "price": 13,
-   "packWeight": 1
-  },
-  {
-   "sortOrder": 2,
-   "name": "Pork chops",
-   "category": "Pork",
-   "description": "Bone-in",
-   "unit": "lb",
-   "price": 10,
-   "packWeight": 1.5
-  },
-  {
-   "sortOrder": 3,
-   "name": "Breakfast sausage",
-   "category": "Pork",
-   "description": "Bulk, mild",
-   "unit": "lb",
-   "price": 9,
-   "packWeight": 1
-  },
-  {
-   "sortOrder": 4,
-   "name": "Whole chicken",
-   "category": "Chicken",
-   "description": "Pastured, processed on the farm",
-   "unit": "lb",
-   "price": 6,
-   "packWeight": 4
-  },
-  {
-   "sortOrder": 5,
-   "name": "Dozen eggs",
-   "category": "Eggs & dairy",
-   "description": "From the laying flock",
-   "unit": "ea",
-   "price": 7
-  },
-  {
-   "sortOrder": 6,
-   "name": "Sampler box",
-   "category": "Bundles",
-   "description": "A mix of pork and chicken",
-   "unit": "ea",
-   "price": 150
-  },
-  {
-   "sortOrder": 7,
-   "name": "Half hog deposit",
-   "category": "Bundles",
-   "description": "Holds your share; cut and smoked to your sheet",
-   "unit": "ea",
-   "price": 100,
-   "badge": "Reserve"
-  }
- ],
- "Hatchery": [
-  {
-   "sortOrder": 1,
-   "name": "Barred Rock chicks",
-   "category": "Chicks",
-   "description": "Hardy, dual purpose",
-   "unit": "ea",
-   "price": 5
-  },
-  {
-   "sortOrder": 2,
-   "name": "Buff Orpington chicks",
-   "category": "Chicks",
-   "description": "Gentle, good layers",
-   "unit": "ea",
-   "price": 5
-  },
-  {
-   "sortOrder": 3,
-   "name": "Pekin ducklings",
-   "category": "Ducklings",
-   "description": "Fast growing, good for meat",
-   "unit": "ea",
-   "price": 9
-  },
-  {
-   "sortOrder": 4,
-   "name": "Khaki Campbell ducklings",
-   "category": "Ducklings",
-   "description": "Prolific layers",
-   "unit": "ea",
-   "price": 9
-  },
-  {
-   "sortOrder": 5,
-   "name": "Broad Breasted Bronze poults",
-   "category": "Turkey poults",
-   "description": "Heavy birds for the table",
-   "unit": "ea",
-   "price": 24
-  },
-  {
-   "sortOrder": 6,
-   "name": "Embden goslings",
-   "category": "Goslings",
-   "description": "White, large, calm",
-   "unit": "ea",
-   "price": 24
-  },
-  {
-   "sortOrder": 7,
-   "name": "Barred Rock hatching eggs",
-   "category": "Hatching eggs",
-   "description": "Dozen, fertile",
-   "unit": "ea",
-   "price": 18,
-   "askUs": true
-  }
- ],
- "Accessories": [
-  {
-   "sortOrder": 1,
-   "name": "Monogram tee",
-   "category": "Farm goods",
-   "description": "L monogram",
-   "unit": "ea",
-   "price": 24
-  },
-  {
-   "sortOrder": 2,
-   "name": "Cap",
-   "category": "Farm goods",
-   "description": "Embroidered L",
-   "unit": "ea",
-   "price": 22
-  },
-  {
-   "sortOrder": 3,
-   "name": "Tote bag",
-   "category": "Farm goods",
-   "description": "Canvas",
-   "unit": "ea",
-   "price": 16
-  },
-  {
-   "sortOrder": 4,
-   "name": "Apron",
-   "category": "Farm goods",
-   "description": "Heavy canvas",
-   "unit": "ea",
-   "price": 38
-  },
-  {
-   "sortOrder": 5,
-   "name": "Mug",
-   "category": "Farm goods",
-   "description": "Stoneware",
-   "unit": "ea",
-   "price": 14
-  },
-  {
-   "sortOrder": 6,
-   "name": "Cutting board",
-   "category": "Farm goods",
-   "description": "Local hardwood",
-   "unit": "ea",
-   "price": 45
-  },
-  {
-   "sortOrder": 7,
-   "name": "Egg basket",
-   "category": "Farm goods",
-   "description": "Woven",
-   "unit": "ea",
-   "price": 28
-  },
-  {
-   "sortOrder": 8,
-   "name": "Lard soap",
-   "category": "Farm goods",
-   "description": "Handmade bar",
-   "unit": "ea",
-   "price": 8
-  },
-  {
-   "sortOrder": 9,
-   "name": "Reusable egg cartons",
-   "category": "Farm goods",
-   "description": "Return and refill",
-   "unit": "ea",
-   "price": 9,
-   "outOfStock": true
-  },
-  {
-   "sortOrder": 10,
-   "name": "Sticker",
-   "category": "Farm goods",
-   "description": "L monogram",
-   "unit": "ea",
-   "price": 3
-  },
-  {
-   "sortOrder": 11,
-   "name": "Brooder starter kit",
-   "category": "Poultry supplies",
-   "description": "Everything for the first weeks",
-   "unit": "ea",
-   "price": 99
-  },
-  {
-   "sortOrder": 12,
-   "name": "Heat plate",
-   "category": "Poultry supplies",
-   "description": "Safer than a lamp",
-   "unit": "ea",
-   "price": 48
-  },
-  {
-   "sortOrder": 13,
-   "name": "Feeder",
-   "category": "Poultry supplies",
-   "description": "Chick feeder",
-   "unit": "ea",
-   "price": 24
-  },
-  {
-   "sortOrder": 14,
-   "name": "Waterer",
-   "category": "Poultry supplies",
-   "description": "Chick waterer",
-   "unit": "ea",
-   "price": 22
-  },
-  {
-   "sortOrder": 15,
-   "name": "Chick starter",
-   "category": "Poultry supplies",
-   "description": "Non-GMO, 25 lb",
-   "unit": "ea",
-   "price": 36
-  },
-  {
-   "sortOrder": 16,
-   "name": "Layer feed",
-   "category": "Poultry supplies",
-   "description": "Non-GMO, 40 lb",
-   "unit": "ea",
-   "price": 44
-  },
-  {
-   "sortOrder": 17,
-   "name": "Oyster shell",
-   "category": "Poultry supplies",
-   "description": "Calcium for layers",
-   "unit": "ea",
-   "price": 9
-  },
-  {
-   "sortOrder": 18,
-   "name": "Grit",
-   "category": "Poultry supplies",
-   "description": "For digestion",
-   "unit": "ea",
-   "price": 8
-  },
-  {
-   "sortOrder": 19,
-   "name": "Leg bands",
-   "category": "Poultry supplies",
-   "description": "Set of 12",
-   "unit": "ea",
-   "price": 5
-  }
- ],
- "Batches": [
-  {
-   "sortOrder": 1,
-   "title": "Whole and half hogs",
-   "dateText": "TBD",
-   "note": "A $100 deposit holds your share.",
-   "section": "store"
-  },
-  {
-   "sortOrder": 2,
-   "title": "Chicks",
-   "dateText": "Mar 6, 2027",
-   "section": "hatchery"
-  },
-  {
-   "sortOrder": 3,
-   "title": "Ducklings",
-   "dateText": "Mar 20, 2027",
-   "section": "hatchery"
-  },
-  {
-   "sortOrder": 4,
-   "title": "Goslings",
-   "dateText": "Apr 3, 2027",
-   "section": "hatchery"
-  },
-  {
-   "sortOrder": 5,
-   "title": "Turkey poults",
-   "dateText": "Apr 17, 2027",
-   "section": "hatchery"
-  }
- ],
+ "StoreItems": [],
+ "Hatchery": [],
+ "Accessories": [],
+ "Batches": [],
  "Gallery": [
   {
    "photo": "img/photos/rooster-sun.jpg",
-   "caption": "Rooster at sunrise",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 1
   },
   {
    "photo": "img/photos/cows.jpg",
-   "caption": "Cows in the field",
+   "caption": "",
    "category": "Pasture",
    "sortOrder": 2
   },
   {
    "photo": "img/photos/calf.jpg",
-   "caption": "Jersey calf",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 3
   },
   {
    "photo": "img/photos/barn.jpg",
-   "caption": "The barn",
+   "caption": "",
    "category": "Farm",
    "sortOrder": 4
   },
   {
    "photo": "img/photos/chick.jpg",
-   "caption": "A new chick",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 5
   },
   {
    "photo": "img/photos/duckling.jpg",
-   "caption": "Duckling",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 6
   },
   {
    "photo": "img/photos/goslings.jpg",
-   "caption": "Ducklings under the red lamp",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 7
   },
   {
    "photo": "img/photos/poults.jpg",
-   "caption": "Turkey poults",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 8
   },
   {
    "photo": "img/photos/brooder.jpg",
-   "caption": "The brooder",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 9
   },
   {
    "photo": "img/photos/lamp.jpg",
-   "caption": "Under the heat lamp",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 10
   },
   {
    "photo": "img/photos/eggs.jpg",
-   "caption": "Eggs",
+   "caption": "",
    "category": "Kitchen",
    "sortOrder": 11
   },
   {
    "photo": "img/photos/rooster.jpg",
-   "caption": "Rooster",
+   "caption": "",
    "category": "Animals",
    "sortOrder": 12
   },
   {
    "photo": "img/photos/garden.jpg",
-   "caption": "The garden",
+   "caption": "",
    "category": "Garden",
    "sortOrder": 13
   },
   {
    "photo": "img/photos/sunflower.jpg",
-   "caption": "Sunflower",
+   "caption": "",
    "category": "Garden",
    "sortOrder": 14
   },
   {
    "photo": "img/photos/cross.jpg",
-   "caption": "The cross on the hill",
+   "caption": "",
    "category": "Pasture",
    "sortOrder": 15
   },
   {
    "photo": "img/photos/sunset.jpg",
-   "caption": "Sunset over the farm",
+   "caption": "",
    "category": "Pasture",
    "sortOrder": 16
   },
   {
    "photo": "img/photos/sunflare.jpg",
-   "caption": "Evening light",
+   "caption": "",
    "category": "Pasture",
    "sortOrder": 17
   }

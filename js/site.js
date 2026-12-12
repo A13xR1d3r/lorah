@@ -15,6 +15,9 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 const money = n => '$' + (Number(n) % 1 ? Number(n).toFixed(2) : Number(n));
+const UNIT = {lb: 'lb', oz: 'oz', gallon: 'gallon', 'half gallon': 'half gallon', quart: 'quart', pint: 'pint', dozen: 'dozen'};
+const per = u => UNIT[u] ? '/' + UNIT[u] : '';
+const isOut = it => it.outOfStock || it.stock === 0;
 
 // ---------- header menu ----------
 const top = $('.top');
@@ -41,7 +44,7 @@ function paintSlip(){
   $('#bagN').textContent = order.reduce((a,o) => a + o.qty, 0);
   const total = order.reduce((a,o) => a + o.qty * (o.price || 0), 0);
   $('#slipRows').innerHTML = order.length ? order.map((o,i) =>
-    '<div class="row"><span>' + esc(o.name) + ' <small>' + money(o.price) + (o.unit === 'lb' ? '/lb' : '') + '</small></span>' +
+    '<div class="row"><span>' + esc(o.name) + ' <small>' + money(o.price) + per(o.unit) + '</small></span>' +
     '<button class="q" data-i="' + i + '" data-d="-1">-</button><b>' + o.qty + '</b><button class="q" data-i="' + i + '" data-d="1">+</button></div>').join('')
     : '<p class="muted">Nothing here yet. Add items from the store, hatchery or accessories.</p>';
   $('#slipTotal').textContent = order.length ? 'Estimated total ' + money(total) + ' (pounds are estimates; final weight at pickup)' : '';
@@ -102,40 +105,44 @@ async function common(){
   if(s){
     window.SITE_EMAIL = s.email;
     window.FORM_KEY = s.formKey || '';
+    window.SITE = s;
     $$('[data-s]').forEach(el => { const v = s[el.dataset.s]; if(v) el.textContent = v; });
     $$('a[data-tel]').forEach(a => { if(s.phone){ a.href = 'tel:' + s.phone.replace(/[^0-9+]/g,''); a.textContent = s.phone; } });
-    $$('a[data-mail]').forEach(a => { if(s.email){ a.href = 'mailto:' + s.email; a.textContent = s.email; } });
+    $$('a[data-mail]').forEach(a => { if(s.email){ a.href = 'mailto:' + s.email; a.textContent = s.email; a.closest('p').hidden = false; } });
   }
   const map = {}; text.forEach(t => map[t.key] = t.text);
   $$('[data-t]').forEach(el => { const v = map[el.dataset.t]; if(v) el.textContent = v; });
   $$('img[data-photo]').forEach(el => { const v = map['photo-' + el.dataset.photo]; if(v){ el.src = img(v); el.hidden = false; } });
   const b = banner[0];
-  if(b && b.visible){
-    const bar = $('#banner');
-    bar.innerHTML = '<strong>' + esc(b.heading) + '.</strong> ' + esc(b.text) + ' <a href="' + esc(b.buttonLink || 'shop.html') + '">' + esc(b.buttonText || 'Learn more') + '</a>' +
-      (b.dateText ? ' <span class="muted">' + esc(b.dateLabel || 'Date') + ': ' + esc(b.dateText) + '</span>' : '');
-    bar.hidden = false;
-    $$('[data-banner]').forEach(el => { const k = el.dataset.banner; if(b[k]) el.textContent = b[k]; });
+  const has = b && ['heading','text','buttonText','dateText'].some(k => String(b[k] || '').trim());
+  if(b && b.visible && has){
+    const box = $('#banner');
+    const link = /^(shop|contact|hatchery|accessories|index|about|gallery|standards)\.html$/.test(b.buttonLink || '') ? b.buttonLink : 'shop.html';
+    box.innerHTML = '<div class="wrap ann"><div>' + (b.heading ? '<h2>' + esc(b.heading) + '</h2>' : '') + (b.text ? '<p>' + esc(b.text) + '</p>' : '') +
+      (b.dateText ? '<small>' + esc(b.dateLabel ? b.dateLabel + ': ' : '') + esc(b.dateText) + '</small>' : '') + '</div>' +
+      (b.buttonText ? '<a class="btn" href="' + link + '">' + esc(b.buttonText) + '</a>' : '') + '</div>';
+    if(b.position === 'Bottom of screen'){ box.classList.add('bottom'); document.querySelector('footer').before(box); }
+    box.hidden = false;
   }
   return {settings: s, banner: b};
 }
 
 // ---------- item lists ----------
 function itemCard(it){
-  const gone = it.outOfStock, ask = it.askUs;
+  const gone = isOut(it), ask = it.askUs;
   const label = gone ? 'Out of stock' : ask ? 'Ask us' : 'Add';
   return '<article class="card' + (gone ? ' gone' : '') + '">' +
     (it.photo ? '<img src="' + esc(img(it.photo)) + '" alt="' + esc(it.name) + '" loading="lazy">' : '') +
-    '<span class="tag">' + esc(it.category || '') + (it.badge ? ' · ' + esc(it.badge) : '') + (it.lowStock && !gone ? ' · Low stock' : '') + '</span>' +
+    '<span class="tag">' + esc(it.category || '') + (it.badge ? ' · ' + esc(it.badge) : '') + (it.lowStock && !gone ? ' · Low stock' : '') + (typeof it.stock === 'number' && it.stock > 0 ? ' · ' + it.stock + ' left' : '') + '</span>' +
     '<h3>' + esc(it.name) + '</h3><p class="muted">' + esc(it.description || '') + '</p>' +
-    '<div class="price">' + money(it.price) + (it.unit === 'lb' ? ' <small>/lb</small>' : '') + '</div>' +
+    '<div class="price">' + money(it.price) + (per(it.unit) ? ' <small>' + per(it.unit) + '</small>' : '') + '</div>' +
     '<button data-id="' + esc(it._id) + '"' + (gone ? ' disabled' : '') + '>' + label + '</button></article>';
 }
 function menuRow(it){
-  const gone = it.outOfStock, ask = it.askUs;
+  const gone = isOut(it), ask = it.askUs;
   return '<li class="' + (gone ? 'gone' : '') + '"><span><span class="nm">' + esc(it.name) + '</span><span class="ds">' + esc(it.description || '') +
-    (it.lowStock && !gone ? ' · Low stock' : '') + (it.badge ? ' · ' + esc(it.badge) : '') + '</span></span><span class="dots"></span>' +
-    '<b>' + money(it.price) + (it.unit === 'lb' ? '/lb' : '') + '</b>' +
+    (it.lowStock && !gone ? ' · Low stock' : '') + (typeof it.stock === 'number' && it.stock > 0 ? ' · ' + it.stock + ' left' : '') + (it.badge ? ' · ' + esc(it.badge) : '') + '</span></span><span class="dots"></span>' +
+    '<b>' + money(it.price) + per(it.unit) + '</b>' +
     '<button class="add" data-id="' + esc(it._id) + '"' + (gone ? ' disabled' : '') + '>' + (gone ? 'Out' : ask ? 'Ask us' : 'Add') + '</button></li>';
 }
 function wireAdd(el, items){
@@ -155,6 +162,7 @@ async function page(){
     const items = (await rows('StoreItems')).filter(i => !i.outOfStock).slice(0, 4);
     const box = $('#featured');
     box.innerHTML = items.map(itemCard).join('');
+    if(!items.length) box.closest('section').hidden = true;
     wireAdd(box, items);
     const batches = await rows('Batches');
     const hog = batches.find(b => /hog/i.test(b.title));
@@ -173,39 +181,31 @@ async function page(){
     tabs.innerHTML = names.map(n => '<button data-n="' + esc(n) + '" aria-pressed="false">' + esc(n) + '</button>').join('');
     tabs.onclick = e => { const b = e.target.closest('button'); if(b) show(b.dataset.n); };
     wireAdd(list, items);
-    if(names.length) show(names[0]);
+    if(names.length) show(names[0]); else list.innerHTML = '<li class="muted">Nothing listed right now. Call us to ask what we have.</li>';
   }
   if(kind === 'hatchery' || kind === 'accessories'){
     const coll = kind === 'hatchery' ? 'Hatchery' : 'Accessories';
     const [items, cats, batches] = await Promise.all([rows(coll), rows('Categories'), rows('Batches')]);
     const groups = groupBy(items, 'category');
-    const order2 = kind === 'hatchery' ? cats.filter(c => c.section === 'hatchery').map(c => c.name) : Object.keys(groups);
+    const set = (window.SITE && window.SITE.accessorySections) || [];
+    const order2 = kind === 'hatchery' ? cats.filter(c => c.section === 'hatchery').map(c => c.name).concat(Object.keys(groups))
+      : set.concat(Object.keys(groups));
     const dates = {}; batches.filter(b => b.section === 'hatchery').forEach(b => dates[b.title] = b.dateText);
     const box = $('#groups');
-    box.innerHTML = order2.filter(n => groups[n]).map(n => {
+    box.innerHTML = Array.from(new Set(order2)).filter(n => groups[n]).map(n => {
       const c = cats.find(x => x.name === n) || {};
       return '<section class="band-in"><h2 class="cat">' + esc(n) + '</h2>' +
         (dates[n] ? '<p class="pill">Next hatch: ' + esc(dates[n]) + '</p>' : '') +
         (c.note ? '<p>' + esc(c.note) + '</p>' : '') +
         (c.photo ? '<img class="photo" style="max-height:320px" src="' + esc(img(c.photo)) + '" alt="' + esc(n) + '" loading="lazy">' : '') +
         '<div class="grid">' + groups[n].map(itemCard).join('') + '</div></section>';
-    }).join('');
+    }).join('') || '<p class="muted">Nothing listed right now. Call us to ask what we have.</p>';
     wireAdd(box, items);
   }
   if(kind === 'gallery'){
-    const items = (await rows('Gallery')).filter(g => g.photo);
-    const cats = ['All'].concat(Array.from(new Set(items.map(g => g.category).filter(Boolean))));
-    const tabs = $('#tabs'), box = $('#gal');
-    function show(c){
-      $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === c));
-      box.innerHTML = items.filter(g => c === 'All' || g.category === c).map(g =>
-        '<figure><img src="' + esc(img(g.photo)) + '" alt="' + esc(g.caption || 'Farm photo') + '" loading="lazy"><figcaption>' + esc(g.caption || '') + '</figcaption></figure>').join('')
-        || '<p class="muted">Photos are on the way.</p>';
-    }
-    tabs.innerHTML = cats.map(n => '<button data-n="' + esc(n) + '" aria-pressed="false">' + esc(n) + '</button>').join('');
-    tabs.onclick = e => { const b = e.target.closest('button'); if(b) show(b.dataset.n); };
+    const items = (await rows('Gallery')).filter(g => g.photo), box = $('#gal');
+    box.innerHTML = items.map(g => '<figure><img src="' + esc(img(g.photo)) + '" alt="' + esc(g.caption || 'Photo from the farm') + '" loading="lazy">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure>').join('') || '<p class="muted">Photos are on the way.</p>';
     box.onclick = e => { const i = e.target.closest('img'); if(i){ $('img', lb).src = i.src; lb.classList.add('on'); } };
-    show('All');
   }
   if(kind === 'contact'){
     const cf = $('#cf');
