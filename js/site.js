@@ -1,0 +1,186 @@
+// The Lorah Family Trading Post. All editable content lives in content.json.
+let dataP;
+function load(){ if(!dataP) dataP = fetch('content.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({})); return dataP; }
+async function rows(collection){
+  const d = await load();
+  return (d[collection] || []).map((x, i) => Object.assign({_id: collection + '-' + i}, x)).sort((a,b) => (a.sortOrder||0) - (b.sortOrder||0));
+}
+function img(u){
+  if(!u) return '';
+  if(typeof u === 'object') u = u.src || u.url || '';
+  if(u.indexOf('wix:image://v1/') === 0){ return 'https://static.wixstatic.com/media/' + u.slice(15).split('/')[0].split('#')[0]; }
+  return u;
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const money = n => '$' + (Number(n) % 1 ? Number(n).toFixed(2) : Number(n));
+
+// ---------- header menu ----------
+const top = $('.top');
+const burger = $('#burger');
+function menu(o){ top.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); }
+burger.onclick = e => { e.stopPropagation(); menu(!top.classList.contains('open')); };
+document.addEventListener('click', e => { if(!top.contains(e.target)) menu(false); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ menu(false); slipOpen(false); lb.classList.remove('on'); } });
+$$('nav.main a').forEach(a => a.onclick = () => menu(false));
+
+// ---------- order slip ----------
+let order = [];
+try{ order = JSON.parse(localStorage.getItem('lorahOrder') || '[]'); }catch(e){}
+const slip = $('#slip');
+function save(){ try{ localStorage.setItem('lorahOrder', JSON.stringify(order)); }catch(e){} paintSlip(); }
+function slipOpen(o){ slip.classList.toggle('on', o); }
+$('#ordbtn').onclick = () => slipOpen(!slip.classList.contains('on'));
+function addItem(it){
+  const f = order.find(o => o.id === it.id);
+  if(f) f.qty++; else order.push({id: it.id, name: it.name, unit: it.unit, price: it.price, qty: 1});
+  save(); slipOpen(true);
+}
+function paintSlip(){
+  $('#bagN').textContent = order.reduce((a,o) => a + o.qty, 0);
+  const total = order.reduce((a,o) => a + o.qty * (o.price || 0), 0);
+  $('#slipRows').innerHTML = order.length ? order.map((o,i) =>
+    '<div class="row"><span>' + esc(o.name) + ' <small>' + money(o.price) + (o.unit === 'lb' ? '/lb' : '') + '</small></span>' +
+    '<button class="q" data-i="' + i + '" data-d="-1">-</button><b>' + o.qty + '</b><button class="q" data-i="' + i + '" data-d="1">+</button></div>').join('')
+    : '<p class="muted">Nothing here yet. Add items from the store, hatchery or accessories.</p>';
+  $('#slipTotal').textContent = order.length ? 'Estimated total ' + money(total) + ' (pounds are estimates; final weight at pickup)' : '';
+}
+slip.addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if(!b) return;
+  const o = order[+b.dataset.i]; o.qty += +b.dataset.d;
+  if(o.qty <= 0) order.splice(+b.dataset.i, 1);
+  save();
+});
+function slipText(){
+  return 'Order for The Lorah Family Trading Post\n' + order.map(o => o.qty + ' x ' + o.name).join('\n') + '\nPickup: Saturday morning.';
+}
+$('#slipCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(slipText()); $('#slipCopy').textContent = 'Copied'; };
+$('#slipSend').onclick = () => { location.href = 'mailto:' + (window.SITE_EMAIL || '') + '?subject=' + encodeURIComponent('Order') + '&body=' + encodeURIComponent(slipText()); };
+$('#slipClear').onclick = () => { order = []; save(); };
+$('#slipClose').onclick = () => slipOpen(false);
+paintSlip();
+
+// ---------- settings, banner, page text, photo slots ----------
+const lb = $('#lb');
+lb.onclick = () => lb.classList.remove('on');
+async function common(){
+  const [settings, banner, text] = await Promise.all([rows('SiteSettings'), rows('HomeBanner'), rows('PageText')]);
+  const s = settings[0];
+  if(s){
+    window.SITE_EMAIL = s.email;
+    $$('[data-s]').forEach(el => { const v = s[el.dataset.s]; if(v) el.textContent = v; });
+    $$('a[data-tel]').forEach(a => { if(s.phone){ a.href = 'tel:' + s.phone.replace(/[^0-9+]/g,''); a.textContent = s.phone; } });
+    $$('a[data-mail]').forEach(a => { if(s.email){ a.href = 'mailto:' + s.email; a.textContent = s.email; } });
+  }
+  const map = {}; text.forEach(t => map[t.key] = t.text);
+  $$('[data-t]').forEach(el => { const v = map[el.dataset.t]; if(v) el.textContent = v; });
+  $$('img[data-photo]').forEach(el => { const v = map['photo-' + el.dataset.photo]; if(v){ el.src = img(v); el.hidden = false; } });
+  const b = banner[0];
+  if(b && b.visible){
+    const bar = $('#banner');
+    bar.innerHTML = '<strong>' + esc(b.heading) + '.</strong> ' + esc(b.text) + ' <a href="' + esc(b.buttonLink || 'shop.html') + '">' + esc(b.buttonText || 'Learn more') + '</a>' +
+      (b.dateText ? ' <span class="muted">' + esc(b.dateLabel || 'Date') + ': ' + esc(b.dateText) + '</span>' : '');
+    bar.hidden = false;
+    $$('[data-banner]').forEach(el => { const k = el.dataset.banner; if(b[k]) el.textContent = b[k]; });
+  }
+  return {settings: s, banner: b};
+}
+
+// ---------- item lists ----------
+function itemCard(it){
+  const gone = it.outOfStock, ask = it.askUs;
+  const label = gone ? 'Out of stock' : ask ? 'Ask us' : 'Add';
+  return '<article class="card' + (gone ? ' gone' : '') + '">' +
+    (it.photo ? '<img src="' + esc(img(it.photo)) + '" alt="' + esc(it.name) + '" loading="lazy">' : '') +
+    '<span class="tag">' + esc(it.category || '') + (it.badge ? ' · ' + esc(it.badge) : '') + (it.lowStock && !gone ? ' · Low stock' : '') + '</span>' +
+    '<h3>' + esc(it.name) + '</h3><p class="muted">' + esc(it.description || '') + '</p>' +
+    '<div class="price">' + money(it.price) + (it.unit === 'lb' ? ' <small>/lb</small>' : '') + '</div>' +
+    '<button data-id="' + esc(it._id) + '"' + (gone ? ' disabled' : '') + '>' + label + '</button></article>';
+}
+function menuRow(it){
+  const gone = it.outOfStock, ask = it.askUs;
+  return '<li class="' + (gone ? 'gone' : '') + '"><span><span class="nm">' + esc(it.name) + '</span><span class="ds">' + esc(it.description || '') +
+    (it.lowStock && !gone ? ' · Low stock' : '') + (it.badge ? ' · ' + esc(it.badge) : '') + '</span></span><span class="dots"></span>' +
+    '<b>' + money(it.price) + (it.unit === 'lb' ? '/lb' : '') + '</b>' +
+    '<button class="add" data-id="' + esc(it._id) + '"' + (gone ? ' disabled' : '') + '>' + (gone ? 'Out' : ask ? 'Ask us' : 'Add') + '</button></li>';
+}
+function wireAdd(el, items){
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if(!b || b.disabled) return;
+    const it = items.find(x => x._id === b.dataset.id); if(it) addItem({id: it._id, name: it.name, unit: it.unit, price: it.price});
+  });
+}
+function groupBy(items, key){
+  const out = {}; items.forEach(i => { (out[i[key] || 'Other'] = out[i[key] || 'Other'] || []).push(i); }); return out;
+}
+
+async function page(){
+  await common();
+  const kind = document.body.dataset.page;
+  if(kind === 'home'){
+    const items = (await rows('StoreItems')).filter(i => !i.outOfStock).slice(0, 4);
+    const box = $('#featured');
+    box.innerHTML = items.map(itemCard).join('');
+    wireAdd(box, items);
+    const batches = await rows('Batches');
+    const hog = batches.find(b => /hog/i.test(b.title));
+    if(hog && hog.dateText) $('#hogdate').textContent = 'Next shares ready: ' + hog.dateText;
+  }
+  if(kind === 'store'){
+    const [items, batches] = await Promise.all([rows('StoreItems'), rows('Batches')]);
+    $('#batches').innerHTML = batches.filter(b => b.section === 'store').map(b =>
+      '<li><b>' + esc(b.title) + '</b> · ' + esc(b.dateText || '') + (b.note ? ' <span class="muted">' + esc(b.note) + '</span>' : '') + '</li>').join('');
+    const groups = groupBy(items, 'category'); const names = Object.keys(groups);
+    const tabs = $('#tabs'), list = $('#menu');
+    function show(n){
+      $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === n));
+      list.innerHTML = groups[n].map(menuRow).join('');
+    }
+    tabs.innerHTML = names.map(n => '<button data-n="' + esc(n) + '" aria-pressed="false">' + esc(n) + '</button>').join('');
+    tabs.onclick = e => { const b = e.target.closest('button'); if(b) show(b.dataset.n); };
+    wireAdd(list, items);
+    if(names.length) show(names[0]);
+  }
+  if(kind === 'hatchery' || kind === 'accessories'){
+    const coll = kind === 'hatchery' ? 'Hatchery' : 'Accessories';
+    const [items, cats, batches] = await Promise.all([rows(coll), rows('Categories'), rows('Batches')]);
+    const groups = groupBy(items, 'category');
+    const order2 = kind === 'hatchery' ? cats.filter(c => c.section === 'hatchery').map(c => c.name) : Object.keys(groups);
+    const dates = {}; batches.filter(b => b.section === 'hatchery').forEach(b => dates[b.title] = b.dateText);
+    const box = $('#groups');
+    box.innerHTML = order2.filter(n => groups[n]).map(n => {
+      const c = cats.find(x => x.name === n) || {};
+      return '<section class="band-in"><h2 class="cat">' + esc(n) + '</h2>' +
+        (dates[n] ? '<p class="pill">Next hatch: ' + esc(dates[n]) + '</p>' : '') +
+        (c.note ? '<p>' + esc(c.note) + '</p>' : '') +
+        (c.photo ? '<img class="photo" style="max-height:320px" src="' + esc(img(c.photo)) + '" alt="' + esc(n) + '" loading="lazy">' : '') +
+        '<div class="grid">' + groups[n].map(itemCard).join('') + '</div></section>';
+    }).join('');
+    wireAdd(box, items);
+  }
+  if(kind === 'gallery'){
+    const items = (await rows('Gallery')).filter(g => g.photo);
+    const cats = ['All'].concat(Array.from(new Set(items.map(g => g.category).filter(Boolean))));
+    const tabs = $('#tabs'), box = $('#gal');
+    function show(c){
+      $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === c));
+      box.innerHTML = items.filter(g => c === 'All' || g.category === c).map(g =>
+        '<figure><img src="' + esc(img(g.photo)) + '" alt="' + esc(g.caption || 'Farm photo') + '" loading="lazy"><figcaption>' + esc(g.caption || '') + '</figcaption></figure>').join('')
+        || '<p class="muted">Photos are on the way.</p>';
+    }
+    tabs.innerHTML = cats.map(n => '<button data-n="' + esc(n) + '" aria-pressed="false">' + esc(n) + '</button>').join('');
+    tabs.onclick = e => { const b = e.target.closest('button'); if(b) show(b.dataset.n); };
+    box.onclick = e => { const i = e.target.closest('img'); if(i){ $('img', lb).src = i.src; lb.classList.add('on'); } };
+    show('All');
+  }
+  if(kind === 'contact'){
+    $('#cf').onsubmit = e => {
+      e.preventDefault();
+      const f = e.target;
+      const body = 'Name: ' + f.nm.value + '\nPhone: ' + f.ph.value + '\n\n' + f.msg.value;
+      location.href = 'mailto:' + (window.SITE_EMAIL || '') + '?subject=' + encodeURIComponent('Message from ' + f.nm.value) + '&body=' + encodeURIComponent(body);
+    };
+  }
+}
+page();

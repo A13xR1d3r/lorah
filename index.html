@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lorah Family Trading Post | Pasture-raised pork, chicken, turkey and eggs</title>
+<meta name="description" content="Pasture-raised pork, chicken, turkey and eggs from a Catholic family farm. Saturday pickup. Reserve a pig share.">
+<meta property="og:title" content="The Lorah Family Trading Post | Pasture-raised pork, chicken, turkey and eggs">
+<meta property="og:description" content="Pasture-raised pork, chicken, turkey and eggs from a Catholic family farm. Saturday pickup. Reserve a pig share.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#742820">
+<link rel="icon" href="img/favicon-w.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-w.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Zilla+Slab:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><img src="img/favicon-w.png" alt="Lorah monogram"><span><b>The Lorah Family Trading Post</b><small>Established <span data-s="established">2014</span></small></span></a>
+<button class="ordbtn" id="ordbtn" type="button">Order<i id="bagN">0</i></button>
+<button id="burger" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+</div>
+<nav class="main" id="mainnav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="shop.html">Store</a><a href="hatchery.html">Hatchery</a><a href="accessories.html">Accessories</a><a href="about.html">About</a><a href="standards.html">Farm standards</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
+</header>
+<div class="banner" id="banner" hidden></div>
+<main>
+
+<section class="hero"><div class="wrap">
+<div><h1 data-t="home-h1">Pasture-raised pork, chicken, turkey and eggs</h1>
+<p class="lede" data-t="home-lede">From our family farm to your table. Order online and pick up Saturday morning.</p>
+<p><a class="btn" href="shop.html">Shop the store</a> <a class="ghost" href="hatchery.html">The hatchery</a></p></div>
+<img data-photo="hero" alt="Rooster at sunrise on the farm" hidden>
+</div></section>
+<section class="band cream"><div class="wrap two">
+<div><h2>How it's raised</h2>
+<ul class="checks"><li>No hormones</li><li>No routine antibiotics</li><li>No confinement</li><li>Non-GMO feed for pigs and poultry</li></ul></div>
+<img class="photo" data-photo="barn" alt="The barn" hidden>
+</div></section>
+<section class="band"><div class="wrap"><h2>From the store</h2><div class="grid" id="featured"></div>
+<p><a class="ghost" href="shop.html">See the whole menu</a></p></div></section>
+<section class="band cream"><div class="wrap"><h2>How ordering works</h2>
+<ol class="steps"><li><b>Pick what you want.</b> Add items from the store, hatchery or accessories.</li><li><b>Send us your order.</b> Copy it or send it from the order slip.</li><li><b>Pick up Saturday morning.</b> Pay by cash, check or Venmo.</li></ol></div></section>
+<section class="band"><div class="wrap"><img class="photo" data-photo="pano" style="aspect-ratio:21/9" alt="Cows in the pasture" hidden></div></section>
+<section class="band deep faith"><div class="wrap"><img src="img/favicon-w.png" alt=""><blockquote>&ldquo;As for me and my house we will serve the Lord.&rdquo;</blockquote><p class="muted">Josue 24:15</p></div></section>
+<section class="band"><div class="wrap" style="text-align:center"><h2 data-banner="heading">Reserve a pig share</h2>
+<p class="lede" style="margin:0 auto 18px" data-banner="text">Whole and half hogs, cut and smoked to your sheet. A $100 deposit holds your share.</p>
+<a class="btn" href="shop.html" data-banner="buttonText">Reserve a share</a><p class="note" id="hogdate"></p></div></section>
+</main>
+<footer>
+<div class="wrap cols">
+<div><img src="img/favicon-w.png" alt="Lorah monogram"><p><b>The Lorah Family Trading Post</b></p><p class="muted">Pasture-raised on a Catholic family farm.</p></div>
+<div><b>Pickup</b><p data-s="pickupText">Saturday 8:00 am to 12:00 pm. Other days by appointment. Closed Sundays and holy days.</p></div>
+<div><b>Pages</b><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Store</a></li><li><a href="hatchery.html">Hatchery</a></li><li><a href="accessories.html">Accessories</a></li><li><a href="about.html">About</a></li><li><a href="standards.html">Farm standards</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><b>Contact</b><p><a data-tel href="tel:6033701895">(603) 370-1895</a></p><p><a data-mail href="mailto:hello@lorahfamilytradingpost.com">hello@lorahfamilytradingpost.com</a></p></div>
+</div>
+<div class="wrap"><p class="note">&copy; <span id="yr"></span> The Lorah Family Trading Post &middot; Established <span data-s="established">2014</span> &middot; <span data-s="footerNote">Deo gratias</span></p></div>
+</footer>
+<aside id="slip" aria-label="Your order">
+<h2>Your order</h2>
+<div id="slipRows"></div>
+<p id="slipTotal" class="note"></p>
+<p class="note">Pay by <span data-s="payText">cash, check or Venmo</span> at Saturday pickup.</p>
+<p><button id="slipCopy" type="button">Copy order</button> <button id="slipSend" type="button">Send to us</button> <button id="slipClear" type="button">Clear</button> <button id="slipClose" type="button">Close</button></p>
+</aside>
+<div id="lb"><img alt="Enlarged farm photo"></div>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

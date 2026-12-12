@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hatchery | The Lorah Family Trading Post</title>
+<meta name="description" content="Chicks, ducklings, turkey poults, goslings and hatching eggs from the Lorah family farm, with the next hatch dates.">
+<meta property="og:title" content="Hatchery | The Lorah Family Trading Post">
+<meta property="og:description" content="Chicks, ducklings, turkey poults, goslings and hatching eggs from the Lorah family farm, with the next hatch dates.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#742820">
+<link rel="icon" href="img/favicon-w.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-w.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Zilla+Slab:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="hatchery">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><img src="img/favicon-w.png" alt="Lorah monogram"><span><b>The Lorah Family Trading Post</b><small>Established <span data-s="established">2014</span></small></span></a>
+<button class="ordbtn" id="ordbtn" type="button">Order<i id="bagN">0</i></button>
+<button id="burger" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+</div>
+<nav class="main" id="mainnav" aria-label="Main"><a href="index.html">Home</a><a href="shop.html">Store</a><a href="hatchery.html" aria-current="page">Hatchery</a><a href="accessories.html">Accessories</a><a href="about.html">About</a><a href="standards.html">Farm standards</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
+</header>
+<div class="banner" id="banner" hidden></div>
+<main>
+
+<section class="band"><div class="wrap"><h1>The hatchery</h1>
+<p class="lede">Chicks, ducklings, turkey poults, goslings and hatching eggs, hatched here on the farm. Reserve what you want and we will tell you when it's ready.</p>
+<img class="photo" data-photo="hatchery" style="aspect-ratio:16/9;max-height:360px" alt="Ducklings in the brooder" hidden>
+<div id="groups"></div></div></section>
+<section class="band cream"><div class="wrap"><h2>Care and questions</h2>
+<details><summary>When can I pick up?</summary><p>Saturday morning, on the hatch date or the first Saturday after.</p></details>
+<details><summary>Do you ship?</summary><p>No. Pickup at the farm only.</p></details>
+<details><summary>What do I need at home?</summary><p>A brooder with a heat source, a feeder, a waterer and starter feed. See the poultry supplies in Accessories.</p></details></div></section>
+</main>
+<footer>
+<div class="wrap cols">
+<div><img src="img/favicon-w.png" alt="Lorah monogram"><p><b>The Lorah Family Trading Post</b></p><p class="muted">Pasture-raised on a Catholic family farm.</p></div>
+<div><b>Pickup</b><p data-s="pickupText">Saturday 8:00 am to 12:00 pm. Other days by appointment. Closed Sundays and holy days.</p></div>
+<div><b>Pages</b><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Store</a></li><li><a href="hatchery.html">Hatchery</a></li><li><a href="accessories.html">Accessories</a></li><li><a href="about.html">About</a></li><li><a href="standards.html">Farm standards</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><b>Contact</b><p><a data-tel href="tel:6033701895">(603) 370-1895</a></p><p><a data-mail href="mailto:hello@lorahfamilytradingpost.com">hello@lorahfamilytradingpost.com</a></p></div>
+</div>
+<div class="wrap"><p class="note">&copy; <span id="yr"></span> The Lorah Family Trading Post &middot; Established <span data-s="established">2014</span> &middot; <span data-s="footerNote">Deo gratias</span></p></div>
+</footer>
+<aside id="slip" aria-label="Your order">
+<h2>Your order</h2>
+<div id="slipRows"></div>
+<p id="slipTotal" class="note"></p>
+<p class="note">Pay by <span data-s="payText">cash, check or Venmo</span> at Saturday pickup.</p>
+<p><button id="slipCopy" type="button">Copy order</button> <button id="slipSend" type="button">Send to us</button> <button id="slipClear" type="button">Clear</button> <button id="slipClose" type="button">Close</button></p>
+</aside>
+<div id="lb"><img alt="Enlarged farm photo"></div>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
