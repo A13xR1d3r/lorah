@@ -20,7 +20,36 @@
    "visible": true
   }
  ],
- "PageText": [],
+ "PageText": [
+  {
+   "key": "photo-hero",
+   "text": "img/photos/rooster-sun.jpg"
+  },
+  {
+   "key": "photo-barn",
+   "text": "img/photos/barn.jpg"
+  },
+  {
+   "key": "photo-pano",
+   "text": "img/photos/cows.jpg"
+  },
+  {
+   "key": "photo-hatchery",
+   "text": "img/photos/duckling.jpg"
+  },
+  {
+   "key": "photo-about",
+   "text": "img/photos/cows.jpg"
+  },
+  {
+   "key": "photo-calf",
+   "text": "img/photos/calf.jpg"
+  },
+  {
+   "key": "photo-contact",
+   "text": "img/photos/sunset.jpg"
+  }
+ ],
  "StoreItems": [
   {
    "sortOrder": 1,
@@ -331,22 +360,128 @@
    "section": "hatchery"
   }
  ],
- "Gallery": [],
+ "Gallery": [
+  {
+   "photo": "img/photos/rooster-sun.jpg",
+   "caption": "Rooster at sunrise",
+   "category": "Animals",
+   "sortOrder": 1
+  },
+  {
+   "photo": "img/photos/cows.jpg",
+   "caption": "Cows in the field",
+   "category": "Pasture",
+   "sortOrder": 2
+  },
+  {
+   "photo": "img/photos/calf.jpg",
+   "caption": "Jersey calf",
+   "category": "Animals",
+   "sortOrder": 3
+  },
+  {
+   "photo": "img/photos/barn.jpg",
+   "caption": "The barn",
+   "category": "Farm",
+   "sortOrder": 4
+  },
+  {
+   "photo": "img/photos/chick.jpg",
+   "caption": "A new chick",
+   "category": "Animals",
+   "sortOrder": 5
+  },
+  {
+   "photo": "img/photos/duckling.jpg",
+   "caption": "Duckling",
+   "category": "Animals",
+   "sortOrder": 6
+  },
+  {
+   "photo": "img/photos/goslings.jpg",
+   "caption": "Ducklings under the red lamp",
+   "category": "Animals",
+   "sortOrder": 7
+  },
+  {
+   "photo": "img/photos/poults.jpg",
+   "caption": "Turkey poults",
+   "category": "Animals",
+   "sortOrder": 8
+  },
+  {
+   "photo": "img/photos/brooder.jpg",
+   "caption": "The brooder",
+   "category": "Animals",
+   "sortOrder": 9
+  },
+  {
+   "photo": "img/photos/lamp.jpg",
+   "caption": "Under the heat lamp",
+   "category": "Animals",
+   "sortOrder": 10
+  },
+  {
+   "photo": "img/photos/eggs.jpg",
+   "caption": "Eggs",
+   "category": "Kitchen",
+   "sortOrder": 11
+  },
+  {
+   "photo": "img/photos/rooster.jpg",
+   "caption": "Rooster",
+   "category": "Animals",
+   "sortOrder": 12
+  },
+  {
+   "photo": "img/photos/garden.jpg",
+   "caption": "The garden",
+   "category": "Garden",
+   "sortOrder": 13
+  },
+  {
+   "photo": "img/photos/sunflower.jpg",
+   "caption": "Sunflower",
+   "category": "Garden",
+   "sortOrder": 14
+  },
+  {
+   "photo": "img/photos/cross.jpg",
+   "caption": "The cross on the hill",
+   "category": "Pasture",
+   "sortOrder": 15
+  },
+  {
+   "photo": "img/photos/sunset.jpg",
+   "caption": "Sunset over the farm",
+   "category": "Pasture",
+   "sortOrder": 16
+  },
+  {
+   "photo": "img/photos/sunflare.jpg",
+   "caption": "Evening light",
+   "category": "Pasture",
+   "sortOrder": 17
+  }
+ ],
  "Categories": [
   {
    "sortOrder": 1,
    "section": "hatchery",
-   "name": "Chicks"
+   "name": "Chicks",
+   "photo": "img/photos/chick.jpg"
   },
   {
    "sortOrder": 2,
    "section": "hatchery",
-   "name": "Ducklings"
+   "name": "Ducklings",
+   "photo": "img/photos/duckling.jpg"
   },
   {
    "sortOrder": 3,
    "section": "hatchery",
-   "name": "Turkey poults"
+   "name": "Turkey poults",
+   "photo": "img/photos/poults.jpg"
   },
   {
    "sortOrder": 4,
@@ -356,7 +491,8 @@
   {
    "sortOrder": 5,
    "section": "hatchery",
-   "name": "Hatching eggs"
+   "name": "Hatching eggs",
+   "photo": "img/photos/eggs.jpg"
   }
  ]
 }

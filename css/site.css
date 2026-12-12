@@ -66,7 +66,7 @@ h2.cat{margin-top:30px}
 .two{display:grid;gap:28px}
 @media(min-width:760px){.two{grid-template-columns:1fr 1fr;align-items:center}.hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center}}
 .photo{border-radius:8px;width:100%;object-fit:cover}
-.photo[hidden]{display:none}
+[hidden]{display:none!important}
 .faith{text-align:center}
 .faith img{margin:0 auto 14px;width:64px}
 .faith blockquote{font:italic 1.5rem/1.35 'Zilla Slab',serif;margin:0 auto 6px;max-width:30em}
